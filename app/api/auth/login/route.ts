@@ -1,0 +1,1 @@
+import { NextResponse } from 'next/server';import crypto from 'crypto';import { buildAuthorizeUrl } from '../../../../lib/auth';export async function GET(){return NextResponse.redirect(buildAuthorizeUrl(crypto.randomBytes(16).toString('hex')))}

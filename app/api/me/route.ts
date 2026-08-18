@@ -1,0 +1,1 @@
+import { NextResponse } from 'next/server';import { getTokenState } from '../../../lib/auth';export async function GET(){const s=getTokenState();return NextResponse.json({signedIn:Boolean(s?.access_token)})}

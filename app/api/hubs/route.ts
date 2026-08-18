@@ -1,0 +1,1 @@
+import { NextResponse } from 'next/server';import { accountIdFromHubId,apsFetch,paths } from '../../../lib/auth';export async function GET(){const d=await apsFetch(paths.hubs);return NextResponse.json({results:(d.data||[]).map((h:any)=>({id:h.id,accountId:accountIdFromHubId(h.id),name:h.attributes?.name||h.name||h.id}))})}

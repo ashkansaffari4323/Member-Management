@@ -1,0 +1,1 @@
+import { NextResponse } from 'next/server';import { listPagedTry,paths } from '../../../../../lib/auth';export async function GET(_:Request,ctx:{params:{accountId:string}}){return NextResponse.json(await listPagedTry([paths.companiesConstruction(ctx.params.accountId),paths.companiesHq(ctx.params.accountId)],['none']))}
