@@ -1,26 +1,24 @@
-# ACC Member Manager v33, Vercel Type Fix, Modern Filters, Port 4040
+# ACC Member Manager v34, Fast Progressive Loading
 
-Fixes the Vercel TypeScript build error in `app/api/project-members/action/route.ts` by making selected project/user arrays explicitly `string[]`.
+## Performance changes
+- Projects, companies, and member directory start loading together.
+- Projects appear as soon as the project request finishes.
+- The browser restores the last successful member directory immediately from local storage.
+- Server member scan uses concurrency 2 instead of sequential scanning.
+- Removed the fixed per-project delay.
+- 429 responses use exponential backoff and preserve partial results.
+- Server directory result is cached for 30 minutes.
+- Hub selection uses cached directory by default. Use **Refresh directory** only when fresh APS data is required.
+- Loading states are shown separately for projects, companies, and members.
 
-Also keeps the v32 UI changes:
-
-- modern UI
-- visible-field-only member search
-- visible-field-only project search
-- Show archived projects checkbox
-- Only members with no company checkbox
-- no Project API Status or diagnostics routes
-- exportable action report
-- sign out button
-- port 4040 for local dev
-
-Run locally:
-
+## Local run
 ```bat
 rmdir /s /q .next
-rmdir /s /q node_modules
-del package-lock.json
 npm install
-npm run build
 npm run dev
 ```
+Open `http://localhost:4040`.
+
+## Vercel
+Set `APS_CALLBACK_URL` to the stable production domain, for example:
+`https://member-management-fhbf.vercel.app/api/auth/callback`
