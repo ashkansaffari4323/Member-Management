@@ -1,21 +1,19 @@
-# ACC Member Manager v35
+# ACC Member Manager v36
 
-## New workflow
-- Projects can be sorted by creation date, newest or oldest.
-- Select exactly one existing member.
-- Switch project scope to **Projects member is not in**.
-- Select multiple projects.
-- Click **Add selected member to selected projects**.
-- The existing member email, company, and selected role values are sent to the APS project-user import endpoint.
-- Existing members are excluded from the target list to prevent duplicate project membership.
+Complete project membership workflow:
 
-The original management actions and exportable report remain available.
+- Progressive hub loading with independent projects, companies and members.
+- Browser cache for the last successful member directory.
+- Projects sorted by creation date.
+- Project scopes: member is not in, member is in, all projects.
+- Add one existing member to multiple projects.
+- Change company across selected current projects.
+- Change roles across selected current projects.
+- Change product/tool access across selected current projects.
+- Remove member access from selected current projects.
+- Exportable action report.
 
-## Run
-```bat
-rmdir /s /q .next
-npm install
-npm run build
-npm run dev
-```
-Open http://localhost:4040.
+Product/tool access uses the product/service keys returned in project-user data. Enter additional APS product keys only when the account uses keys not present in the loaded data.
+
+Run: `npm install`, `npm run build`, `npm run dev`.
+
