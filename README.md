@@ -1,24 +1,21 @@
-# ACC Member Manager v34, Fast Progressive Loading
+# ACC Member Manager v35
 
-## Performance changes
-- Projects, companies, and member directory start loading together.
-- Projects appear as soon as the project request finishes.
-- The browser restores the last successful member directory immediately from local storage.
-- Server member scan uses concurrency 2 instead of sequential scanning.
-- Removed the fixed per-project delay.
-- 429 responses use exponential backoff and preserve partial results.
-- Server directory result is cached for 30 minutes.
-- Hub selection uses cached directory by default. Use **Refresh directory** only when fresh APS data is required.
-- Loading states are shown separately for projects, companies, and members.
+## New workflow
+- Projects can be sorted by creation date, newest or oldest.
+- Select exactly one existing member.
+- Switch project scope to **Projects member is not in**.
+- Select multiple projects.
+- Click **Add selected member to selected projects**.
+- The existing member email, company, and selected role values are sent to the APS project-user import endpoint.
+- Existing members are excluded from the target list to prevent duplicate project membership.
 
-## Local run
+The original management actions and exportable report remain available.
+
+## Run
 ```bat
 rmdir /s /q .next
 npm install
+npm run build
 npm run dev
 ```
-Open `http://localhost:4040`.
-
-## Vercel
-Set `APS_CALLBACK_URL` to the stable production domain, for example:
-`https://member-management-fhbf.vercel.app/api/auth/callback`
+Open http://localhost:4040.

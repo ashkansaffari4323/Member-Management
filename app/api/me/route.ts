@@ -1,1 +1,1 @@
-import{NextResponse}from'next/server';import{getTokenState}from'../../../lib/auth';export async function GET(){return NextResponse.json({signedIn:!!getTokenState()})}
+import{NextResponse}from'next/server';import{getState}from'../../../lib/auth';export async function GET(){return NextResponse.json({signedIn:!!getState()})}
